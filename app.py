@@ -6,17 +6,21 @@ import sys
 X = ['a', 'b', 'c',]
 
 def union(a, b):
-    u = a
+    u = []
+    for x in a:
+        u.append(x)
     for x in b:
         if x not in a:
-            u += x
+            u.append(x)
+    u.sort()
     return u
 
 def intersect(a, b):
     i = []
     for x in a:
         if x in b:
-            i += [x,]
+            i.append(x)
+    i.sort()
     return i
 
 def P(S):
@@ -28,42 +32,59 @@ def P(S):
     for x in b:
         p2.append(x)
     for x in b:
-        y = x
+        y = []
+        for t in x:
+            y.append(t)
         y.append(a)
         p2.append(y)
     return p2
 
+def unique(T):
+    t = []
+    for s in T:
+        s1 = s
+        if s1 not in t:
+            t.append(s1)
+    t.sort()
+    return t
+
 def bound(T):
+    U = []
+    T.sort()
+    for x in T:
+        U.append(x)
     m = True
     while m:
         m = False
-        for a in T:
-            for b in T:
-                if union(a, b) not in T:
-                    T += union(a, b)
+        for a in U:
+            for b in U:
+                u = union(a, b)
+                u.sort()
+                if u not in U:
+                    U.append(unique(u))
                     m = True
-                if intersect(a, b) not in T:
-                    T += (intersect(a, b))
+                i = intersect(a, b)
+                i.sort()
+                if i not in U:
+                    U.append(unique(i))
                     m = True
-    return set(T)
+    U.sort()
+    return unique(U)
 
 def top(n):
     if n != 3:
         print("Usage: python3 app.py 3")
         sys.exit(1)
     S = P(X)
-    print(json.dumps(S))
-    sys.stdout.flush()
-    return []
-    t = [[[], X]]
+    t = []
     P2 = P(S)
     for T in P2:
-        t += bound(T)
-        print(json.dumps(t))
-        sys.stdout.flush()
-    return set(t)
+        U = bound(T)
+        if U not in t:
+            t.append(U)
+    return unique(t)
 
 if __name__=="__main__":
     n = int(sys.argv[1])
-    print(json.dumps(top(n)))
+    print(len(top(n)))
 
