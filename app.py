@@ -10,7 +10,7 @@ def union(a, b):
     for x in a:
         u.append(x)
     for x in b:
-        if x not in a:
+        if x not in u:
             u.append(x)
     u.sort()
     return u
@@ -41,6 +41,7 @@ def P(S):
 
 def unique(T):
     t = []
+    T.sort()
     for s in T:
         s1 = s
         if s1 not in t:
@@ -52,7 +53,8 @@ def bound(T):
     U = []
     T.sort()
     for x in T:
-        U.append(x)
+        x.sort()
+        U.append(unique(x))
     m = True
     while m:
         m = False
