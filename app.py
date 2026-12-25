@@ -3,7 +3,7 @@
 import json
 import sys
 
-X = ['a', 'b', 'c', 'd', 'e',]
+X = ['a', 'b', 'c', 'd',]
 
 def union(a, b):
     u = []
