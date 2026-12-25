@@ -3,8 +3,7 @@
 import json
 import sys
 
-X = ['a', 'b', 'c', 'd',]
-n = len(X)
+X = ['a', 'b', 'c', 'd', 'e',]
 
 def union(a, b):
     u = []
@@ -74,7 +73,7 @@ def bound(T):
     U.sort()
     return unique(U)
 
-def top():
+def top(n):
     S = P(X)
     t = []
     P2 = P(S)
@@ -87,5 +86,5 @@ def top():
     return
 
 if __name__=="__main__":
-    top()
-
+    n = len(X)
+    top(n)
