@@ -83,7 +83,8 @@ def top(n):
     for T in P2:
         U = bound(T)
         if U not in t:
-            t.append(U)
+            if [] in U and X in U:
+                t.append(U)
     return unique(t)
 
 if __name__=="__main__":
