@@ -5,6 +5,13 @@ import sys
 
 X = ['a', 'b', 'c',]
 
+def intersect(a, b):
+    i = []
+    for x in a:
+        if x in b:
+            i += [x,]
+    return i
+
 def p(X):
     # Assume X = ['a', 'b', 'c',]
     return [[], ['a',], ['b',], ['a', 'b',], ['c',], ['a', 'c',], ['b', 'c',], X,]
@@ -26,20 +33,22 @@ def bound(T):
                 if a + b not in T:
                     T += (a + b)
                     m = True
-                if a * b not in T:
-                    T += (a * b)
-                    m = true
+                if intersect(a, b) not in T:
+                    T += (intersect(a, b))
+                    m = True
     return set(T)
 
 def top(n):
     if n != 3:
         print("Usage: python3 app.py 3")
         sys.exit(1)
-    t = [[], X]
+    t = [[[], X]]
     S = p(X)
-    P = P(S)
-    for T in P:
+    P2 = P(S)
+    for T in P2:
         t += bound(T)
+        print(json.dumps(t))
+        sys.stdout.flush()
     return set(t)
 
 if __name__=="__main__":
