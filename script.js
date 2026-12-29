@@ -3,6 +3,21 @@ const n = 8;
 
 let l;
 
+function solved() {
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < 8; j++) {
+            if (j !== i) {
+                if (l[j] === l[i])
+                    return false;
+                if (l[j] + j === l[i] + i)
+                    return false;
+                if (l[j] + i === l[i] + j)
+                    return false;
+            }
+        }
+    }
+}
+
 function solveFirst() {
     while (!solved()) {
         next(n);
@@ -42,7 +57,7 @@ function render(l) {
         for (let j = 0; j < 8; j++) {
             const cell = document.createElement("div");
             cell.classList.add("cell");
-            cell.innerHTML = l[i] === j ? `q` : ``;
+            cell.innerHTML = l[i] === j ? `\u2654` : ``;
             row.appendChild(cell);
         }
         container.appendChild(row);
@@ -54,6 +69,7 @@ render();
 
 const nextEl = document.querySelector(".nextEl");
 nextEl.addEventListener("click", (event) => {
+    event.preventDefault();
     next(n);
     render();
 });

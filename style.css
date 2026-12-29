@@ -10,5 +10,6 @@
 .cell {
     width: 12vw;
     height: 12vw;
+    border: solid 2px #222;
 }
 
