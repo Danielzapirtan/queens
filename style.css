@@ -1,0 +1,14 @@
+.container {
+    font-size: 34px;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+}
+
+.cell {
+    width: 12vw;
+    height: 12vw;
+}
+
