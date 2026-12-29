@@ -63,7 +63,6 @@ nextEl.addEventListener("click", (event) => {
     ll++;
     ll %= 92;
     kount = 0;
-    log(ll + 1);
     nexta(0);
 });
 
