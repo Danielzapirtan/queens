@@ -1,10 +1,15 @@
 const container = document.querySelector(".container");
-const n = 5;
+const n = 8;
 const donsole = document.createElement("div");
 container.appendChild(donsole);
 
 let l;
 
+function log(msg) {
+    donsole.innerHTML = `${msg}`;
+}
+
+log(34);
 function solved(k) {
     for (let i = 0; i < k; i++) {
         for (let j = 0; j < k; j++) {
@@ -21,9 +26,6 @@ function solved(k) {
     return true;
 }
 
-const thinking = document.createElement("div");
-container.appendChild(thinking);
-
 function render() {
     container.innerHTML = ``;
     for (let i = 0; i < n; i++) {
@@ -39,23 +41,24 @@ function render() {
     }
 }
 
-function next(i){
+function next(i) {
     for (l[i] = 0; l[i] < n; l[i]++) {
         if (solved(i + 1)) {
-            if (i >= n)
+            if (i + 1 >= n) {
                 render();
-            else
+            } else {
                 next(i + 1);
+            }
         }
     }
 }
 
-function init(n) {
+function init() {
     l = [];
     for (let i = 0; i < n; i++)
-        l.append(i);
+        l.push(i);
     next(0);
 }
 
-init(n);
+init();
 
