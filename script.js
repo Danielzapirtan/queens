@@ -9,7 +9,6 @@ function log(msg) {
     donsole.innerHTML = `${msg}`;
 }
 
-log(34);
 function solved(k) {
     for (let i = 0; i < k; i++) {
         for (let j = 0; j < k; j++) {
