@@ -1,7 +1,6 @@
 const container = document.querySelector(".container");
 const n = 8;
-const donsole = document.createElement("div");
-container.appendChild(donsole);
+const donsole = document.getElementById("donsole");
 
 let l;
 
@@ -25,7 +24,7 @@ function solved(k) {
     return true;
 }
 
-function render() {
+function render(l) {
     container.innerHTML = ``;
     for (let i = 0; i < n; i++) {
         const row = document.createElement("div");
@@ -33,30 +32,47 @@ function render() {
         for (let j = 0; j < 8; j++) {
             const cell = document.createElement("div");
             cell.classList.add("cell");
-            cell.innerHTML = l[i] === j ? `Q` : ` `;
+            cell.innerHTML = ((l[i] === j) ? `\u2655` : ` `);
             row.appendChild(cell);
         }
         container.appendChild(row);
     }
 }
 
-function next(i) {
+var ll = 0;
+var kount = 0;
+function nexta(i) {
     for (l[i] = 0; l[i] < n; l[i]++) {
         if (solved(i + 1)) {
             if (i + 1 >= n) {
-                render();
+                if (kount === ll) {
+                    render(l);
+                }
+                kount++;
             } else {
-                next(i + 1);
+                nexta(i + 1);
             }
         }
     }
 }
 
+const nextEl = document.getElementById("nextEl");
+
+nextEl.addEventListener("click", (event) => {
+    event.preventDefault();
+    ll++;
+    ll %= 92;
+    kount = 0;
+    log(ll);
+    nexta(0);
+});
+
 function init() {
     l = [];
     for (let i = 0; i < n; i++)
         l.push(i);
-    next(0);
+    count = 0;
+    nexta(0);
 }
 
 init();

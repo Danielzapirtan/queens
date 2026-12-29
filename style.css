@@ -1,5 +1,11 @@
 .container {
-    font-size: 34px;
+}
+
+button {
+    width: 30px;
+    height: 30px;
+    background-color: green;
+    color: white;
 }
 
 .row {
@@ -10,6 +16,9 @@
 .cell {
     width: 100px;
     height: 100px;
+    font-size: 70px;
+    color: magenta;
+    text-align: center;
     border: solid 2px #222;
 }
 
