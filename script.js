@@ -1,11 +1,13 @@
 const container = document.querySelector(".container");
-const n = 8;
+const n = 5;
+const donsole = document.createElement("div");
+container.appendChild(donsole);
 
 let l;
 
-function solved() {
-    for (let i = 0; i < n; i++) {
-        for (let j = 0; j < 8; j++) {
+function solved(k) {
+    for (let i = 0; i < k; i++) {
+        for (let j = 0; j < k; j++) {
             if (j !== i) {
                 if (l[j] === l[i])
                     return false;
@@ -16,40 +18,13 @@ function solved() {
             }
         }
     }
+    return true;
 }
 
-function solveFirst() {
-    while (!solved()) {
-        next(n);
-    }
-}
+const thinking = document.createElement("div");
+container.appendChild(thinking);
 
-function init(n) {
-    l = [];
-    for (let i = 0; i < n; i++) {
-        l.push(i);
-    }
-    solveFirst();
-}
-
-function next(n){
-    i = n - 1;
-    while (i > 0) {
-        if (l[i] < n - 1) {
-            l[i]++;
-            solveFirst();
-            return;
-        }
-        l[i] = 0;
-        for (j = i + 1; j < n; j++)
-            l[j] = j - i - 1;
-        i--;
-    }
-    init(n);
-    solveFirst();
-}
-
-function render(l) {
+function render() {
     container.innerHTML = ``;
     for (let i = 0; i < n; i++) {
         const row = document.createElement("div");
@@ -57,20 +32,30 @@ function render(l) {
         for (let j = 0; j < 8; j++) {
             const cell = document.createElement("div");
             cell.classList.add("cell");
-            cell.innerHTML = l[i] === j ? `\u2654` : ``;
+            cell.innerHTML = l[i] === j ? `Q` : ` `;
             row.appendChild(cell);
         }
         container.appendChild(row);
     }
 }
 
-init();
-render();
+function next(i){
+    for (l[i] = 0; l[i] < n; l[i]++) {
+        if (solved(i + 1)) {
+            if (i >= n)
+                render();
+            else
+                next(i + 1);
+        }
+    }
+}
 
-const nextEl = document.querySelector(".nextEl");
-nextEl.addEventListener("click", (event) => {
-    event.preventDefault();
-    next(n);
-    render();
-});
+function init(n) {
+    l = [];
+    for (let i = 0; i < n; i++)
+        l.append(i);
+    next(0);
+}
+
+init(n);
 
